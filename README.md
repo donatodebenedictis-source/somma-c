@@ -14,7 +14,7 @@ test-somma-c/
 ```
 
 - **`src/`** contiene il programma da controllare: la funzione `somma` è in [somma.c](src/somma.c).
-- **`tests/`** contiene i test. In [test_somma.c](tests/test_somma.c) ogni test chiama `somma` con dati scelti, confronta il risultato ottenuto con quello atteso e scrive «Test superato» o «Test fallito». Il `main` esegue tutti i test e conta quelli superati.
+- **`tests/`** contiene i test. In [test_somma.c](tests/test_somma.c) ogni test chiama `somma` con dati scelti, confronta il risultato ottenuto con quello atteso e scrive «Test superato» o «Test fallito» seguito dal proprio nome, per esempio «Test superato: test_commutativita». Il `main` esegue tutti i test e conta quelli superati.
 
 ## Il tuo obiettivo
 
@@ -30,7 +30,7 @@ La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emerg
    cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma && ./test_somma
    ```
 
-   La prima parte compila la funzione insieme ai test, la seconda li esegue. Vedrai quattro «Test superato» e «4 su 5 test superati»: il quinto test è ancora da scrivere.
+   La prima parte compila la funzione insieme ai test, la seconda li esegue. Vedrai quattro test superati, ognuno con il suo nome, e «4 su 5 test superati»: il quinto test è ancora da scrivere.
 
 3. **Scrivi il test mancante.** In `tests/test_somma.c` aggiungi la funzione `test_somma_decimale`, che somma due numeri con i decimali e confronta il risultato con quello atteso. Prendi come modello i test già scritti. Poi, nel `main`, togli il commento dalla riga `// superati += test_somma_decimale();` cancellando `//`.
 

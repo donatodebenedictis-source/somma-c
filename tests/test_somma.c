@@ -9,10 +9,10 @@ int test_commutativita(void) {
     float dopo = somma(b, a);
 
     if (prima == dopo) {
-        puts("Test superato");
+        printf("Test superato: %s\n", __func__);
         return 1;
     } else {
-        puts("Test fallito");
+        printf("Test fallito: %s\n", __func__);
         return 0;
     }
 }
@@ -24,10 +24,10 @@ int test_associativita(void) {
     float dopo = somma(a, somma(b, c));
 
     if (prima == dopo) {
-        puts("Test superato");
+        printf("Test superato: %s\n", __func__);
         return 1;
     } else {
-        puts("Test fallito");
+        printf("Test fallito: %s\n", __func__);
         return 0;
     }
 }
@@ -38,10 +38,10 @@ int test_elemento_neutro(void) {
     float ottenuto = somma(a, 0.0f);
 
     if (ottenuto == a) {
-        puts("Test superato");
+        printf("Test superato: %s\n", __func__);
         return 1;
     } else {
-        puts("Test fallito");
+        printf("Test fallito: %s\n", __func__);
         return 0;
     }
 }
@@ -52,10 +52,10 @@ int test_inverso_additivo(void) {
     float ottenuto = somma(a, -a);
 
     if (ottenuto == 0.0f) {
-        puts("Test superato");
+        printf("Test superato: %s\n", __func__);
         return 1;
     } else {
-        puts("Test fallito");
+        printf("Test fallito: %s\n", __func__);
         return 0;
     }
 }
