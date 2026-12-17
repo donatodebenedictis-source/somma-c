@@ -1,35 +1,39 @@
 # Esercitazione 1 · Test automatici in C
 
-Laboratorio per docenti delle scuole secondarie. In [test_somma.c](test_somma.c) una funzione, cinque test e una `main` mostrano come verificare un programma senza framework.
+Il progetto contiene la funzione `somma`, scritta in C, che restituisce la somma di due numeri, e i test che ne controllano il risultato.
 
-## Avvio nel browser
+## Com’è organizzato il progetto
 
-[Apri GitHub Codespaces](https://codespaces.new/gtoto007/test-somma-c). Accedi a GitHub, crea il tuo ambiente e apri il terminale. Puoi usare gli stessi comandi in locale dalla cartella del progetto con GCC o Clang.
-
-```sh
-cc -std=c11 -Wall -Wextra test_somma.c -o test_somma
-./test_somma
+```text
+test-somma-c/
+├── src/
+│   ├── somma.c          la funzione somma
+│   └── somma.h          la dichiarazione di somma, usata dai test
+└── tests/
+    └── test_somma.c     i test e il main che li esegue
 ```
 
-Ripeti entrambi i comandi dopo ogni modifica. Il primo compila, il secondo esegue. Alla prima esecuzione è previsto un test fallito.
+- **`src/`** contiene il programma da controllare: la funzione `somma` è in [somma.c](src/somma.c).
+- **`tests/`** contiene i test. In [test_somma.c](tests/test_somma.c) ogni test chiama `somma` con dati scelti, confronta il risultato ottenuto con quello atteso e scrive «Test superato» o «Test fallito». Il `main` esegue tutti i test e conta quelli superati.
 
-## Attività in aula
+## Il tuo obiettivo
 
-1. Prima di eseguire il codice, calcola il totale di un prodotto da 25,50 € e una spedizione da 5,00 €.
-2. Leggi i primi quattro test. Verificano commutatività, associatività, elemento neutro e inverso additivo. Che cosa hanno in comune i numeri scelti?
-3. Esegui il programma. Nel quinto test individua preparazione, esecuzione e verifica. Quanto manca al totale?
-4. Correggi solo `somma`, mantenendo invariati i risultati attesi. Ricompila e riesegui. L’obiettivo è superare tutti e cinque i test.
-5. Scambia prodotto e spedizione nella versione iniziale. Perché l’ordine fa la differenza? Conserva la prova che riproduce il difetto come test di regressione.
+La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emergere. Scrivi il test mancante, in modo che il bug emerga, poi correggi la funzione.
 
-## Note per il docente
+## Passi
 
-La funzione `verifica` restituisce 1 per ogni prova superata e 0 per ogni errore. La `main` esegue tutte le prove e segnala al sistema un fallimento se anche una sola prova fallisce.
+1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/test-somma-c](https://codespaces.new/gtoto007/test-somma-c), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
 
-Usiamo piccoli valori esatti in binario per isolare il bug. In generale con i float l’associatività può venir meno per gli arrotondamenti. In un’applicazione commerciale conviene rappresentare questi prezzi in centesimi interi.
+2. **Apri il terminale e lancia i test.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi scrivi questo comando e premi Invio:
 
-<details>
-<summary>Soluzione da mostrare dopo la prova</summary>
+   ```sh
+   cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma && ./test_somma
+   ```
 
-La variabile intermedia intera tronca il primo addendo. Sostituisci `int parziale = a;` con `float parziale = a;`. Il totale passa da 30,00 a 30,50 €. I primi quattro test continuano a passare.
+   La prima parte compila la funzione insieme ai test, la seconda li esegue. Vedrai quattro «Test superato» e «4 su 5 test superati»: il quinto test è ancora da scrivere.
 
-</details>
+3. **Scrivi il test mancante.** In `tests/test_somma.c` aggiungi la funzione `test_somma_decimale`, che somma due numeri con i decimali e confronta il risultato con quello atteso. Prendi come modello i test già scritti. Poi, nel `main`, togli il commento dalla riga `// superati += test_somma_decimale();` cancellando `//`.
+
+4. **Lancia di nuovo il comando.** Il nuovo test deve fallire: è il segno che ha fatto emergere il bug.
+
+5. **Correggi la funzione `somma`** in `src/somma.c` e lancia di nuovo il comando, finché non leggi «5 su 5 test superati». Non cambiare i risultati attesi dei test.
