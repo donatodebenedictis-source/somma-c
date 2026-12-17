@@ -36,4 +36,4 @@ La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emerg
 
 4. **Lancia di nuovo il comando.** Il nuovo test deve fallire: è il segno che ha fatto emergere il bug.
 
-5. **Correggi la funzione `somma`** in `src/somma.c` e lancia di nuovo il comando, finché non leggi «5 su 5 test superati». Non cambiare i risultati attesi dei test.
+5. **Correggi la funzione `somma`** in `src/somma.c` e lancia di nuovo il comando, finché non leggi «5 su 5 test superati».
