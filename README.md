@@ -1,39 +1,41 @@
-# Esercitazione 1 · Test automatici in C
+# Esercitazione 2 · I test su tutte le soluzioni della classe
 
-Il progetto contiene la funzione `somma`, scritta in C, che restituisce la somma di due numeri, e i test che ne controllano il risultato.
+Il progetto contiene le soluzioni di più studenti alla stessa consegna: scrivere in C la funzione `somma`, che restituisce la somma di due numeri. Un programma C esegue gli stessi test su ogni soluzione e mostra un riepilogo.
 
 ## Com’è organizzato il progetto
 
 ```text
 test-somma-c/
 ├── src/
-│   ├── somma.c          la funzione somma
-│   └── somma.h          la dichiarazione di somma, usata dai test
-└── tests/
-    └── test_somma.c     i test e il main che li esegue
+│   └── studenti/
+│       ├── giulia_bianchi/
+│       │   ├── somma.c      la soluzione dello studente
+│       │   └── somma.h      la dichiarazione di somma, usata dai test
+│       ├── luca_verdi/
+│       └── marco_rossi/
+├── tests/
+│   └── test_somma.c         i test e il main che li esegue
+└── esegui_test.c            il programma che prova tutte le soluzioni
 ```
 
-- **`src/`** contiene il programma da controllare: la funzione `somma` è in [somma.c](src/somma.c).
-- **`tests/`** contiene i test. In [test_somma.c](tests/test_somma.c) ogni test chiama `somma` con dati scelti, confronta il risultato ottenuto con quello atteso e scrive «Test superato» o «Test fallito». Il `main` esegue tutti i test e conta quelli superati.
+- **`src/studenti/`** contiene una cartella per ogni studente, con il suo [somma.c](src/studenti/marco_rossi/somma.c) e il file `somma.h`.
+- **`tests/`** contiene i test, uguali per tutti. In [test_somma.c](tests/test_somma.c) ogni test chiama `somma` con dati scelti, confronta il risultato ottenuto con quello atteso e scrive «Test superato» o «Test fallito». Il `main` esegue tutti i test e conta quelli superati.
+- **[esegui_test.c](esegui_test.c)** passa in rassegna, in ordine alfabetico, le cartelle di `src/studenti/`. Per ognuna compila la soluzione insieme ai test e li esegue. Alla fine mostra quanti test ha superato ogni studente.
 
 ## Il tuo obiettivo
 
-La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emergere. Scrivi il test mancante, in modo che il bug emerga, poi correggi la funzione.
+Eseguire con un solo comando i test su tutte le soluzioni della classe e capire, per ogni studente, quale prova fallisce.
 
 ## Passi
 
-1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/test-somma-c](https://codespaces.new/gtoto007/test-somma-c), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
+1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/test-somma-c/tree/ex02](https://codespaces.new/gtoto007/test-somma-c/tree/ex02), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
 
-2. **Apri il terminale e lancia i test.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi scrivi questo comando e premi Invio:
+2. **Apri il terminale e lancia i test su tutte le soluzioni.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi scrivi questo comando e premi Invio:
 
    ```sh
-   cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma && ./test_somma
+   cc -std=c11 -Wall -Wextra esegui_test.c -o esegui_test && ./esegui_test
    ```
 
-   La prima parte compila la funzione insieme ai test, la seconda li esegue. Vedrai quattro «Test superato» e «4 su 5 test superati»: il quinto test è ancora da scrivere.
+3. **Leggi i risultati.** Per ogni studente vedi l’esito di ciascun test. Nel riepilogo finale trovi quanti test ha superato ogni soluzione.
 
-3. **Scrivi il test mancante.** In `tests/test_somma.c` aggiungi la funzione `test_somma_decimale`, che somma due numeri con i decimali e confronta il risultato con quello atteso. Prendi come modello i test già scritti. Poi, nel `main`, togli il commento dalla riga `// superati += test_somma_decimale();` cancellando `//`.
-
-4. **Lancia di nuovo il comando.** Il nuovo test deve fallire: è il segno che ha fatto emergere il bug.
-
-5. **Correggi la funzione `somma`** in `src/somma.c` e lancia di nuovo il comando, finché non leggi «5 su 5 test superati».
+4. **Aggiungi una soluzione.** In `src/studenti/` crea una cartella con il nome dello studente, per esempio `anna_neri`, e copiaci il suo `somma.c` e il file `somma.h`. Lancia di nuovo il comando: la nuova soluzione compare nel riepilogo.
