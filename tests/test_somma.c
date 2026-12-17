@@ -5,10 +5,7 @@
 int test_commutativita(void) {
     float a = 2.0f, b = 3.0f;
 
-    float prima = somma(a, b);
-    float dopo = somma(b, a);
-
-    if (prima == dopo) {
+    if (somma(a, b) == somma(b, a)) {
         printf("Test superato: %s\n", __func__);
         return 1;
     } else {
@@ -35,9 +32,7 @@ int test_associativita(void) {
 int test_elemento_neutro(void) {
     float a = 5.0f;
 
-    float ottenuto = somma(a, 0.0f);
-
-    if (ottenuto == a) {
+    if (somma(a, 0.0f) == a) {
         printf("Test superato: %s\n", __func__);
         return 1;
     } else {
@@ -49,9 +44,7 @@ int test_elemento_neutro(void) {
 int test_inverso_additivo(void) {
     float a = 4.0f;
 
-    float ottenuto = somma(a, -a);
-
-    if (ottenuto == 0.0f) {
+    if (somma(a, -a) == 0.0f) {
         printf("Test superato: %s\n", __func__);
         return 1;
     } else {
@@ -66,8 +59,9 @@ int main(void) {
     superati += test_associativita();
     superati += test_elemento_neutro();
     superati += test_inverso_additivo();
-    // TODO: scrivi un caso che testi la somma con i decimali
-    // per far emergere il bug dentro il metodo somma.
+    // TODO: scrivi un test che sommi un numero decimale e un intero,
+    // con il decimale come primo addendo, per far emergere il bug dentro il metodo somma.
+    // Per esempio: somma(1.5f, 0.0f) deve restituire 1.5.
     // superati += test_somma_decimale();
 
     printf("\n%d su 5 test superati\n", superati);
