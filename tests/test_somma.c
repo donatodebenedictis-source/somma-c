@@ -53,16 +53,18 @@ int test_associativita(void) {
     }
 }
 
+int test_somma_decimale(void) {
+    // TODO: verifica che 25.5 + 5 = 30.5
+    return 0;
+}
+
 int main(void) {
     int superati = 0;
     superati += test_commutativita();
     superati += test_elemento_neutro();
     superati += test_inverso_additivo();
     superati += test_associativita();
-    // TODO: scrivi un test che sommi un numero decimale e un intero,
-    // con il decimale come primo addendo, per far emergere il bug dentro il metodo somma.
-    // Per esempio: somma(1.5f, 0.0f) deve restituire 1.5.
-    // superati += test_somma_decimale();
+    superati += test_somma_decimale();
 
     printf("\n%d su 5 test superati\n", superati);
     return superati == 5 ? EXIT_SUCCESS : EXIT_FAILURE;

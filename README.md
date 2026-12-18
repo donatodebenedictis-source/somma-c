@@ -18,7 +18,7 @@ somma-c/
 
 ## Il tuo obiettivo
 
-La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emergere. Scrivi il test mancante, in modo che il bug emerga, poi correggi la funzione.
+La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emergere. Scrivi il quinto test, in modo che il bug emerga, poi correggi la funzione.
 
 ## Passi
 
@@ -32,7 +32,7 @@ La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emerg
 
    Il comando compila la funzione insieme ai test, poi li esegue. Vedrai quattro test superati, ognuno con il suo nome, e «4 su 5 test superati»: il quinto test è ancora da scrivere.
 
-3. **Scrivi il test mancante.** In `tests/test_somma.c` aggiungi la funzione `test_somma_decimale`, che somma un numero decimale e un intero, con il decimale come primo addendo, e confronta il risultato con quello atteso. Per esempio, 1,5 + 0 deve dare 1,5. Prendi come modello i test già scritti. Poi, nel `main`, togli il commento dalla riga `// superati += test_somma_decimale();` cancellando `//`.
+3. **Aggiungi il quinto test.** Un cliente ordina un prodotto da 25,50 € con 5,00 € di spedizione: la funzione restituisce 30,00 invece di 30,50. Quando si scopre un bug, prima si scrive un test che lo riproduce. In `tests/test_somma.c` completa il metodo `test_somma_decimale` al posto del TODO: 25.5 + 5 deve dare 30.5.
 
 4. **Compila e lancia di nuovo i test.** Il nuovo test deve fallire: è il segno che ha fatto emergere il bug.
 
