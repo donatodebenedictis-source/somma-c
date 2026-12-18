@@ -1,6 +1,6 @@
 #include "somma.h"
 
 float somma(float a, float b) {
-    int parziale = a;
+    float parziale = a;
     return parziale + b;
 }
