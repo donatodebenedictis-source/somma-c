@@ -24,18 +24,27 @@ int compila_soluzione(const char *studente) {
     return system(comando) == 0;
 }
 
-// Lancia i test, ne mostra l'output e conserva l'ultima riga: "N su 5 test superati"
+// Lancia i test, ne mostra l'output e scrive in esito i test superati e il punteggio su 100
 void esegui_test(char *esito, size_t dimensione) {
-    char riga[256];
+    char riga[256], ultima[256] = "";
     fflush(stdout);
     FILE *output = popen("./test_somma", "r");
     while (fgets(riga, sizeof riga, output) != NULL) {
         fputs(riga, stdout);
         if (riga[0] != '\n') {
-            snprintf(esito, dimensione, "%s", riga);
+            snprintf(ultima, sizeof ultima, "%s", riga);
         }
     }
     pclose(output);
+
+    // L'ultima riga dei test è "N su 5 test superati": ogni test vale allo stesso modo
+    int superati, totale;
+    if (sscanf(ultima, "%d su %d", &superati, &totale) == 2 && totale > 0) {
+        snprintf(esito, dimensione, "%d su %d test superati, punteggio %d\n",
+                 superati, totale, 100 * superati / totale);
+    } else {
+        snprintf(esito, dimensione, "test interrotti, punteggio 0\n");
+    }
 }
 
 int main(void) {
@@ -58,7 +67,7 @@ int main(void) {
         if (compila_soluzione(studente)) {
             esegui_test(esiti[i], sizeof esiti[i]);
         } else {
-            snprintf(esiti[i], sizeof esiti[i], "errore di compilazione\n");
+            snprintf(esiti[i], sizeof esiti[i], "errore di compilazione, punteggio 0\n");
         }
         printf("\n");
     }

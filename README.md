@@ -20,7 +20,7 @@ somma-c/
 
 - **`src/studenti/`** contiene una cartella per ogni studente, con il suo [somma.c](src/studenti/marco_rossi/somma.c) e il file `somma.h`.
 - **`tests/`** contiene i test, uguali per tutti. In [test_somma.c](tests/test_somma.c) ogni test chiama `somma` con dati scelti, confronta il risultato ottenuto con quello atteso e scrive «Test superato» o «Test fallito» seguito dal proprio nome, per esempio «Test fallito: test_somma_decimale». Il `main` esegue tutti i test e conta quelli superati.
-- **[esegui_test.c](esegui_test.c)** passa in rassegna, in ordine alfabetico, le cartelle di `src/studenti/`. Per ognuna compila la soluzione insieme ai test e li esegue. Alla fine mostra quanti test ha superato ogni studente.
+- **[esegui_test.c](esegui_test.c)** passa in rassegna, in ordine alfabetico, le cartelle di `src/studenti/`. Per ognuna compila la soluzione insieme ai test e li esegue. Alla fine mostra quanti test ha superato ogni studente e il punteggio su 100: ogni test superato vale 20 punti.
 
 ## Il tuo obiettivo
 
@@ -36,6 +36,6 @@ Eseguire con un solo comando i test su tutte le soluzioni della classe e capire,
    cc -std=c11 -Wall -Wextra esegui_test.c -o esegui_test && ./esegui_test
    ```
 
-3. **Leggi i risultati.** Per ogni studente vedi l’esito di ciascun test. Nel riepilogo finale trovi quanti test ha superato ogni soluzione.
+3. **Leggi i risultati.** Per ogni studente vedi l’esito di ciascun test. Nel riepilogo finale trovi quanti test ha superato ogni soluzione e il suo punteggio, per esempio «marco_rossi: 4 su 5 test superati, punteggio 80».
 
 4. **Aggiungi una soluzione.** In `src/studenti/` crea una cartella con il nome dello studente, per esempio `anna_neri`, e copiaci il suo `somma.c` e il file `somma.h`. Lancia di nuovo il comando: la nuova soluzione compare nel riepilogo.
