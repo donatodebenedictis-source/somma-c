@@ -5,7 +5,7 @@ Il progetto contiene la funzione `somma`, scritta in C, che restituisce la somma
 ## Com’è organizzato il progetto
 
 ```text
-test-somma-c/
+somma-c/
 ├── src/
 │   ├── somma.c          la funzione somma
 │   └── somma.h          la dichiarazione di somma, usata dai test
@@ -22,16 +22,15 @@ La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emerg
 
 ## Passi
 
-1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/test-somma-c](https://codespaces.new/gtoto007/test-somma-c), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
+1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/somma-c/tree/ex01](https://codespaces.new/gtoto007/somma-c/tree/ex01), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
 
-2. **Apri il terminale e lancia i test.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi lancia questi due comandi, premendo Invio dopo ciascuno:
+2. **Apri il terminale e lancia i test.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi scrivi questo comando e premi Invio:
 
    ```sh
-   cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma
-   ./test_somma
+   cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma && ./test_somma
    ```
 
-   Il primo comando compila la funzione insieme ai test, il secondo li esegue. Vedrai quattro test superati, ognuno con il suo nome, e «4 su 5 test superati»: il quinto test è ancora da scrivere.
+   Il comando compila la funzione insieme ai test, poi li esegue. Vedrai quattro test superati, ognuno con il suo nome, e «4 su 5 test superati»: il quinto test è ancora da scrivere.
 
 3. **Scrivi il test mancante.** In `tests/test_somma.c` aggiungi la funzione `test_somma_decimale`, che somma un numero decimale e un intero, con il decimale come primo addendo, e confronta il risultato con quello atteso. Per esempio, 1,5 + 0 deve dare 1,5. Prendi come modello i test già scritti. Poi, nel `main`, togli il commento dalla riga `// superati += test_somma_decimale();` cancellando `//`.
 
