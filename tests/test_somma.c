@@ -15,8 +15,15 @@ int test_commutativita(void) {
 }
 
 int test_elemento_neutro(void) {
-    // TODO: verifica che a + 0 = a
-    return 0;
+    float a = 2.0f, b = 0.0f;
+
+    if (somma(a, b) == somma(b, a)) {
+        printf("Test superato: %s\n", __func__);
+        return 1;  // true
+    } else {
+        printf("Test fallito: %s\n", __func__);
+        return 0;  // false
+    }
 }
 
 int test_inverso_additivo(void) {
