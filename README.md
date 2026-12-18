@@ -18,7 +18,7 @@ somma-c/
 
 ## Il tuo obiettivo
 
-La funzione `somma` ha un bug. I test delle quattro proprietà non lo fanno emergere, il quinto sì: leggi quale test fallisce e correggi la funzione.
+Vedere il progetto completo: i cinque test sono scritti e la funzione `somma` è corretta. È anche il punto di partenza per eseguire gli stessi test sulle soluzioni di tutta la classe.
 
 ## Passi
 
@@ -30,8 +30,8 @@ La funzione `somma` ha un bug. I test delle quattro proprietà non lo fanno emer
    cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma && ./test_somma
    ```
 
-   Il comando compila la funzione insieme ai test, poi li esegue. Vedrai quattro test superati, «Test fallito: test_somma_decimale» e «4 su 5 test superati».
+   Il comando compila la funzione insieme ai test, poi li esegue. Vedrai cinque test superati, ognuno con il suo nome, e «5 su 5 test superati».
 
-3. **Leggi il test che fallisce.** Un cliente ordina un prodotto da 25,50 € con 5,00 € di spedizione: la funzione restituisce 30,00 invece di 30,50. Quando si scopre un bug, prima si scrive un test che lo riproduce: in `tests/test_somma.c` è `test_somma_decimale`.
+3. **Guarda il quinto test.** Un cliente ordina un prodotto da 25,50 € con 5,00 € di spedizione: con il bug la funzione restituiva 30,00 invece di 30,50. Quando si scopre un bug, prima si scrive un test che lo riproduce, qui `test_somma_decimale` in `tests/test_somma.c`, poi si corregge la funzione.
 
-4. **Correggi la funzione `somma`** in `src/somma.c`, poi compila e lancia di nuovo i test, finché non leggi «5 su 5 test superati».
+4. **Prova a rimettere il bug.** In `src/somma.c` cambia `float parziale` in `int parziale`, poi compila e lancia di nuovo i test: il quinto fallisce e leggi «4 su 5 test superati». Rimetti `float` per tornare a 5 su 5.
