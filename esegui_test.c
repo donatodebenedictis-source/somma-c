@@ -9,7 +9,7 @@
 
 #define CARTELLA_STUDENTI "src/studenti"
 #define MAX_STUDENTI 100
-#define PUNTI_PER_TEST 10
+#define PUNTEGGIO_MASSIMO 100
 
 // Scarta le voci nascoste, come "." e ".."
 int e_visibile(const struct dirent *voce) {
@@ -38,6 +38,11 @@ const char *testo_dopo(const char *riga, const char *prefisso) {
     return strncmp(riga, prefisso, lunghezza) == 0 ? riga + lunghezza : NULL;
 }
 
+// Divide il punteggio massimo in parti uguali fra i test e arrotonda all'intero più vicino
+int calcola_punteggio(int superati, int totale) {
+    return (PUNTEGGIO_MASSIMO * superati + totale / 2) / totale;
+}
+
 // Lancia i test, mostra l'esito di ognuno con un'icona e scrive in esito
 // i test superati, i punti e i test falliti
 void esegui_test(char *esito, size_t dimensione) {
@@ -63,9 +68,9 @@ void esegui_test(char *esito, size_t dimensione) {
 
     // L'ultima riga dei test è "N su 5 test superati"
     int superati, totale;
-    if (sscanf(ultima, "%d su %d", &superati, &totale) == 2) {
+    if (sscanf(ultima, "%d su %d", &superati, &totale) == 2 && totale > 0) {
         snprintf(esito, dimensione, "%d su %d test superati, %d punti%s%s\n",
-                 superati, totale, PUNTI_PER_TEST * superati,
+                 superati, totale, calcola_punteggio(superati, totale),
                  falliti[0] != '\0' ? ", falliti: " : "", falliti);
     } else {
         snprintf(esito, dimensione, "test interrotti, 0 punti\n");
