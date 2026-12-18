@@ -14,21 +14,6 @@ int test_commutativita(void) {
     }
 }
 
-int test_associativita(void) {
-    float a = 1.0f, b = 2.0f, c = 3.0f;
-
-    float prima = somma(somma(a, b), c);
-    float dopo = somma(a, somma(b, c));
-
-    if (prima == dopo) {
-        printf("Test superato: %s\n", __func__);
-        return 1;
-    } else {
-        printf("Test fallito: %s\n", __func__);
-        return 0;
-    }
-}
-
 int test_elemento_neutro(void) {
     float a = 5.0f;
 
@@ -45,6 +30,21 @@ int test_inverso_additivo(void) {
     float a = 4.0f;
 
     if (somma(a, -a) == 0.0f) {
+        printf("Test superato: %s\n", __func__);
+        return 1;
+    } else {
+        printf("Test fallito: %s\n", __func__);
+        return 0;
+    }
+}
+
+int test_associativita(void) {
+    float a = 1.0f, b = 2.0f, c = 3.0f;
+
+    float prima = somma(somma(a, b), c);
+    float dopo = somma(a, somma(b, c));
+
+    if (prima == dopo) {
         printf("Test superato: %s\n", __func__);
         return 1;
     } else {
@@ -70,9 +70,9 @@ int test_somma_decimale(void) {
 int main(void) {
     int superati = 0;
     superati += test_commutativita();
-    superati += test_associativita();
     superati += test_elemento_neutro();
     superati += test_inverso_additivo();
+    superati += test_associativita();
     superati += test_somma_decimale();
 
     printf("\n%d su 5 test superati\n", superati);

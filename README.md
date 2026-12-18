@@ -1,11 +1,11 @@
-# Esercitazione 2 · I test su tutte le soluzioni della classe
+# I test su tutte le soluzioni della classe
 
 Il progetto contiene le soluzioni di più studenti alla stessa consegna: scrivere in C la funzione `somma`, che restituisce la somma di due numeri. Un programma C esegue gli stessi test su ogni soluzione e mostra un riepilogo.
 
 ## Com’è organizzato il progetto
 
 ```text
-test-somma-c/
+somma-c/
 ├── src/
 │   └── studenti/
 │       ├── giulia_bianchi/
@@ -28,7 +28,7 @@ Eseguire con un solo comando i test su tutte le soluzioni della classe e capire,
 
 ## Passi
 
-1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/test-somma-c/tree/ex02](https://codespaces.new/gtoto007/test-somma-c/tree/ex02), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
+1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/somma-c/tree/ex02](https://codespaces.new/gtoto007/somma-c/tree/ex02), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
 
 2. **Apri il terminale e lancia i test su tutte le soluzioni.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi scrivi questo comando e premi Invio:
 
