@@ -18,7 +18,7 @@ somma-c/
 
 ## Il tuo obiettivo
 
-La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emergere. Scrivi il quinto test, in modo che il bug emerga, poi correggi la funzione.
+La funzione `somma` ha un bug. I test delle quattro proprietà non lo fanno emergere, il quinto sì: leggi quale test fallisce e correggi la funzione.
 
 ## Passi
 
@@ -30,10 +30,8 @@ La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emerg
    cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma && ./test_somma
    ```
 
-   Il comando compila la funzione insieme ai test, poi li esegue. Vedrai quattro test superati, ognuno con il suo nome, e «4 su 5 test superati»: il quinto test è ancora da scrivere.
+   Il comando compila la funzione insieme ai test, poi li esegue. Vedrai quattro test superati, «Test fallito: test_somma_decimale» e «4 su 5 test superati».
 
-3. **Aggiungi il quinto test.** Un cliente ordina un prodotto da 25,50 € con 5,00 € di spedizione: la funzione restituisce 30,00 invece di 30,50. Quando si scopre un bug, prima si scrive un test che lo riproduce. In `tests/test_somma.c` completa il metodo `test_somma_decimale` al posto del TODO: 25.5 + 5 deve dare 30.5.
+3. **Leggi il test che fallisce.** Un cliente ordina un prodotto da 25,50 € con 5,00 € di spedizione: la funzione restituisce 30,00 invece di 30,50. Quando si scopre un bug, prima si scrive un test che lo riproduce: in `tests/test_somma.c` è `test_somma_decimale`.
 
-4. **Compila e lancia di nuovo i test.** Il nuovo test deve fallire: è il segno che ha fatto emergere il bug.
-
-5. **Correggi la funzione `somma`** in `src/somma.c`, poi compila e lancia di nuovo i test, finché non leggi «5 su 5 test superati».
+4. **Correggi la funzione `somma`** in `src/somma.c`, poi compila e lancia di nuovo i test, finché non leggi «5 su 5 test superati».

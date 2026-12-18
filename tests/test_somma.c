@@ -54,8 +54,17 @@ int test_associativita(void) {
 }
 
 int test_somma_decimale(void) {
-    // TODO: verifica che 25.5 + 5 = 30.5
-    return 0;
+    float atteso = 30.5f;
+    float ottenuto = somma(25.5f, 5.0f);
+
+    if (ottenuto == atteso) {
+        printf("Test superato: %s\n", __func__);
+        return 1;  // true
+    } else {
+        printf("Test fallito: %s\n", __func__);
+        printf("Ottenuto %.2f\n", ottenuto);
+        return 0;  // false
+    }
 }
 
 int main(void) {
