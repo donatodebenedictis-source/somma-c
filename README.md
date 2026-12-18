@@ -1,11 +1,11 @@
 # Esercitazione 1 · Test automatici in C
 
-Il progetto contiene la funzione `somma`, scritta in C, che restituisce la somma di due numeri, e i test che ne controllano il risultato.
+Il progetto contiene la funzione `somma`, scritta in C, che restituisce la somma di due numeri, e il primo test che ne controlla il risultato.
 
 ## Com’è organizzato il progetto
 
 ```text
-test-somma-c/
+somma-c/
 ├── src/
 │   ├── somma.c          la funzione somma
 │   └── somma.h          la dichiarazione di somma, usata dai test
@@ -14,27 +14,34 @@ test-somma-c/
 ```
 
 - **`src/`** contiene il programma da controllare: la funzione `somma` è in [somma.c](src/somma.c).
-- **`tests/`** contiene i test. In [test_somma.c](tests/test_somma.c) ogni test chiama `somma` con dati scelti, confronta il risultato ottenuto con quello atteso e scrive «Test superato» o «Test fallito» seguito dal proprio nome, per esempio «Test superato: test_commutativita». Il `main` esegue tutti i test e conta quelli superati.
+- **`tests/`** contiene i test. In [test_somma.c](tests/test_somma.c) c’è il test della commutatività: chiama `somma` con dati scelti, confronta i risultati e scrive «Test superato» o «Test fallito» seguito dal proprio nome, per esempio «Test superato: test_commutativita». Il `main` esegue i test e conta quelli superati; i TODO indicano i test da scrivere.
 
 ## Il tuo obiettivo
 
-La funzione `somma` ha un bug, ma i quattro test già scritti non lo fanno emergere. Scrivi il test mancante, in modo che il bug emerga, poi correggi la funzione.
+Scrivere i test delle altre proprietà della somma, poi il test che fa emergere il bug della funzione `somma`, e infine correggerla.
 
 ## Passi
 
-1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/test-somma-c](https://codespaces.new/gtoto007/test-somma-c), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
+1. **Apri il progetto.** Vai su [codespaces.new/gtoto007/somma-c](https://codespaces.new/gtoto007/somma-c), accedi con il tuo account GitHub e premi **Create codespace**. Si apre una macchina virtuale con l’ambiente di sviluppo completo, Visual Studio Code e il compilatore C, direttamente nel browser.
 
-2. **Apri il terminale e lancia i test.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi lancia questi due comandi, premendo Invio dopo ciascuno:
+2. **Apri il terminale e lancia i test.** Se in basso non vedi il terminale, apri il menu ☰ in alto a sinistra e scegli **Terminal › New Terminal**. Poi scrivi questo comando e premi Invio:
 
    ```sh
-   cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma
-   ./test_somma
+   cc -std=c11 -Wall -Wextra src/somma.c tests/test_somma.c -o test_somma && ./test_somma
    ```
 
-   Il primo comando compila la funzione insieme ai test, il secondo li esegue. Vedrai quattro test superati, ognuno con il suo nome, e «4 su 5 test superati»: il quinto test è ancora da scrivere.
+   Il comando compila la funzione insieme ai test, poi li esegue. Vedrai «Test superato: test_commutativita» e «1 su 5 test superati»: gli altri test sono ancora da scrivere.
 
-3. **Scrivi il test mancante.** In `tests/test_somma.c` aggiungi la funzione `test_somma_decimale`, che somma un numero decimale e un intero, con il decimale come primo addendo, e confronta il risultato con quello atteso. Per esempio, 1,5 + 0 deve dare 1,5. Prendi come modello i test già scritti. Poi, nel `main`, togli il commento dalla riga `// superati += test_somma_decimale();` cancellando `//`.
+3. **Completa i test delle proprietà.** In `tests/test_somma.c` trovi tre metodi vuoti, già chiamati dal `main`. Completali al posto del TODO, prendendo come modello `test_commutativita`, in quest’ordine:
 
-4. **Compila e lancia di nuovo i test.** Il nuovo test deve fallire: è il segno che ha fatto emergere il bug.
+   - `test_elemento_neutro`: a + 0 = a
+   - `test_inverso_additivo`: a + (−a) = 0
+   - `test_associativita`: (a + b) + c = a + (b + c)
 
-5. **Correggi la funzione `somma`** in `src/somma.c`, poi compila e lancia di nuovo i test, finché non leggi «5 su 5 test superati».
+   Dopo ogni test compila e lancia di nuovo: il conteggio sale fino a «4 su 5 test superati».
+
+4. **Scrivi il test mancante.** Sopra il `main`, aggiungi la funzione `test_somma_decimale`, che somma un numero decimale e un intero, con il decimale come primo addendo, e confronta il risultato con quello atteso. Per esempio, 1,5 + 0 deve dare 1,5. Prendi come modello i test che hai scritto. Poi, nel `main`, togli il commento dalla riga `// superati += test_somma_decimale();` cancellando `//`.
+
+5. **Compila e lancia di nuovo i test.** Il nuovo test deve fallire: è il segno che ha fatto emergere il bug.
+
+6. **Correggi la funzione `somma`** in `src/somma.c`, poi compila e lancia di nuovo i test, finché non leggi «5 su 5 test superati».
