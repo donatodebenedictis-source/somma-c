@@ -27,18 +27,39 @@ int test_elemento_neutro(void) {
 }
 
 int test_inverso_additivo(void) {
-    // TODO: verifica che a + (-a) = 0
+    float a = 5.0f;
+    if(somma(a,-a) == 0){
+       printf("Test superato: %s\n", __func__);
+        return 1;  // true
+    } else {
+        printf("Test fallito: %s\n", __func__);
+        return 0;  // false
+    }
     return 0;
 }
 
 int test_associativita(void) {
     // TODO: verifica che (a + b) + c = a + (b + c)
-    return 0;
+    float a = 1.0f,  b = 2.0f,  c = 3.0f;
+    if(somma(somma(a,b), c) == (somma(somma(b,c),a))){
+        printf("Test superato: %s\n", __func__);
+        return 1;  // true
+    } else {
+        printf("Test fallito: %s\n", __func__);
+        return 0;  // false
+    }
 }
 
 int test_somma_decimale(void) {
     // TODO: verifica che 25.5 + 5 = 30.5
-    return 0;
+    float a = 25.5f, b = 5.0f;
+    if(somma(a,b) == 30.5f){
+       printf("Test superato: %s\n", __func__);
+        return 1;  // true
+    } else {
+        printf("Test fallito: %s\n", __func__);
+        return 0;  // false
+    }
 }
 
 int main(void) {
